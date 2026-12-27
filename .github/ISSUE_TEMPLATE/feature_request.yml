@@ -1,0 +1,11 @@
+name: Feature Request
+description: Propose a new helper or capability for the Fogless TypeScript SDK
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      placeholder: Describe the endpoint, helper, or developer ergonomics improvement.
+    validations:
+      required: true

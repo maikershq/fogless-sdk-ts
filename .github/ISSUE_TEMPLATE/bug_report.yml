@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a defect in the Fogless TypeScript SDK
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      placeholder: Describe the unexpected behavior (never paste real fgl_ API keys).
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime & Version
+      placeholder: e.g. Node 24.11 / Bun 1.2 / Cloudflare Workers
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      render: ts
+    validations:
+      required: true

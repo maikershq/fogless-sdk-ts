@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName sans-serif
+skinparam componentStyle rectangle
+
+actor "App / AI Agent" as Caller
+package "Fogless SDK (@fogless/sdk)" {
+  component "FoglessClient" as Client
+  component "RPC Client (/api/rpc)" as Rpc
+  component "MCP Client (/mcp)" as Mcp
+  component "SQL Client (/api/encoded/sql)" as Sql
+  component "Receipt Verifier (Ed25519)" as Verify
+}
+
+cloud "fogless.xyz" {
+  interface "POST /api/rpc (JSON-RPC 2.0)" as EpRpc
+  interface "POST /mcp (2026-07-28)" as EpMcp
+  interface "GET/POST /api/encoded/sql" as EpSql
+  interface "Public REST & /.well-known" as EpPub
+}
+
+Caller --> Client
+Client --> Rpc
+Client --> Mcp
+Client --> Sql
+Mcp --> Verify
+Rpc --> EpRpc : Bearer fgl_...
+Mcp --> EpMcp : Bearer fgl_...
+Sql --> EpSql : Bearer fgl_...
+Client --> EpPub : No key required
+Verify --> EpPub : Fetch receipt key
+@enduml
