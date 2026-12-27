@@ -1,33 +1,58 @@
 @startuml
+left to right direction
 skinparam backgroundColor white
 skinparam shadowing false
+skinparam linetype polyline
+skinparam roundcorner 8
+skinparam nodesep 24
+skinparam ranksep 90
 skinparam defaultFontName sans-serif
-skinparam componentStyle rectangle
+skinparam defaultFontSize 12
+skinparam ArrowColor #3F3F46
+skinparam ArrowFontSize 11
+skinparam ArrowFontColor #27272A
+<style>
+package {
+  LineColor #18181B
+  BackgroundColor #FAFAFA
+  FontStyle bold
+  Padding 12
+}
+rectangle {
+  LineColor #52525B
+  BackgroundColor #FFFFFF
+  Padding 10
+}
+</style>
 
-actor "App / AI Agent" as Caller
+rectangle "App / AI Agent" as Caller #F4F4F5
+
 package "Fogless SDK (@fogless/sdk)" {
-  component "FoglessClient" as Client
-  component "RPC Client (/api/rpc)" as Rpc
-  component "MCP Client (/mcp)" as Mcp
-  component "SQL Client (/api/encoded/sql)" as Sql
-  component "Receipt Verifier (Ed25519)" as Verify
+  rectangle "FoglessClient" as Client #FEF3C7
+
+  rectangle "RPC Client" as Rpc
+  rectangle "SQL Client" as Sql
+  rectangle "MCP Client\n& Ed25519 Verifier" as Mcp
+  rectangle "Public REST Client" as Pub
 }
 
-cloud "fogless.xyz" {
-  interface "POST /api/rpc (JSON-RPC 2.0)" as EpRpc
-  interface "POST /mcp (2026-07-28)" as EpMcp
-  interface "GET/POST /api/encoded/sql" as EpSql
-  interface "Public REST & /.well-known" as EpPub
+package "fogless.xyz" {
+  rectangle "POST /api/rpc\nHistory & DAS JSON-RPC 2.0" as EpRpc #F8FAFC
+  rectangle "GET/POST /api/encoded/sql\nEncoded Archive SQL" as EpSql #F8FAFC
+  rectangle "POST /mcp\nStreamable HTTP 2026-07-28" as EpMcp #F8FAFC
+  rectangle "Public REST & /.well-known\nHealth, Network, Receipt Key" as EpPub #F8FAFC
 }
 
 Caller --> Client
+
 Client --> Rpc
-Client --> Mcp
 Client --> Sql
-Mcp --> Verify
+Client --> Mcp
+Client --> Pub
+
 Rpc --> EpRpc : Bearer fgl_...
-Mcp --> EpMcp : Bearer fgl_...
 Sql --> EpSql : Bearer fgl_...
-Client --> EpPub : No key required
-Verify --> EpPub : Fetch receipt key
+Mcp --> EpMcp : Bearer fgl_...
+Mcp ..> EpPub : fetch receipt key
+Pub --> EpPub : No key required
 @enduml
