@@ -1,5 +1,5 @@
 {
-  "name": "@fogless/sdk",
+  "name": "@maikers/fogless-sdk",
   "version": "0.1.0",
   "description": "Official TypeScript/JavaScript SDK for Fogless by Maikers — Solana History & DAS JSON-RPC, Streamable HTTP MCP, Encoded Archive SQL, and Ed25519 receipt verification.",
   "license": "MIT",

@@ -79,7 +79,7 @@ export class FoglessMcpClient {
     return { result: parsed.result as T, sync, rateLimit };
   }
 
-  async initialize(clientInfo = { name: '@fogless/sdk', version: '0.1.0' }) {
+  async initialize(clientInfo = { name: '@maikers/fogless-sdk', version: '0.1.0' }) {
     const id = this.nextId++;
     const { response, text } = await this.transport.request(this.endpoint(), {
       method: 'POST',

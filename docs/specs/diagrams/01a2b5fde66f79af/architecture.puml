@@ -27,7 +27,7 @@ rectangle {
 
 rectangle "App / AI Agent" as Caller #F4F4F5
 
-package "Fogless SDK (@fogless/sdk)" {
+package "Fogless SDK (@maikers/fogless-sdk)" {
   rectangle "FoglessClient" as Client #FEF3C7
 
   rectangle "RPC Client" as Rpc

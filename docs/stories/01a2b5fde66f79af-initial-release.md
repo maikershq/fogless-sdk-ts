@@ -9,7 +9,7 @@ evidence_links:
   - ../../tests/sdk.test.ts
 ---
 
-# Initial Release of `@fogless/sdk` (`v0.1.0`)
+# Initial Release of `@maikers/fogless-sdk` (`v0.1.0`)
 
 ## Context
 

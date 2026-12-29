@@ -1,4 +1,4 @@
-# Fogless TypeScript SDK (`@fogless/sdk`)
+# Fogless TypeScript SDK (`@maikers/fogless-sdk`)
 
 [![CI](https://github.com/maikershq/fogless-sdk-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/maikershq/fogless-sdk-ts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-E8B84A.svg?style=flat-square)](./LICENSE)
@@ -23,7 +23,7 @@ Works on Node.js 20+, Bun, Deno, Cloudflare Workers, and modern browsers.
 ### Public endpoints (no API key required)
 
 ```ts
-import { FoglessClient } from '@fogless/sdk';
+import { FoglessClient } from '@maikers/fogless-sdk';
 
 const fogless = new FoglessClient();
 
@@ -38,7 +38,7 @@ const network = await fogless.network();
 Create a personal API key (`fgl_...`) at [fogless.xyz/agents](https://fogless.xyz/agents) and set `FOGLESS_API_KEY` or pass `apiKey`:
 
 ```ts
-import { FoglessClient } from '@fogless/sdk';
+import { FoglessClient } from '@maikers/fogless-sdk';
 
 const fogless = new FoglessClient({ apiKey: process.env.FOGLESS_API_KEY });
 

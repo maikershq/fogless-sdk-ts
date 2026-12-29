@@ -5,7 +5,7 @@ type: spec
 status: accepted
 ---
 
-# Fogless TypeScript SDK (`@fogless/sdk`)
+# Fogless TypeScript SDK (`@maikers/fogless-sdk`)
 
 ## Problem and Goal
 
